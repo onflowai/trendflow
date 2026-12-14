@@ -55,12 +55,12 @@ const LandingAbout = () => {
           />
           <div className="links">
               <a
-                className="insta-gradient-link"
-                href="https://www.instagram.com/onflowdev"
+                className="github-gradient-link"
+                href="https://github.com/onflowai"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                instagram/onflowdev
+                github.com/onflowai
               </a>
           </div>
         </div>
@@ -174,14 +174,14 @@ const Container = styled.main`
   }
 }
 
-.insta-label {
+.github-label {
   font-size: 1.4rem;
   font-weight: 500;
   color: var(--black);
   letter-spacing: 1px;
 }
 
-.insta-gradient-link {
+.github-gradient-link {
   font-size: 1.4rem;
   font-weight: bold;
   background: linear-gradient(
@@ -203,8 +203,8 @@ const Container = styled.main`
   letter-spacing: 1px;
 }
 
-.insta-gradient-link:hover,
-.insta-gradient-link:focus {
+.github-gradient-link:hover,
+.github-gradient-link:focus {
   opacity: 0.8;
 }
 
