@@ -171,20 +171,20 @@ html {
   --dropdown-background-hover: var(--grey-50);
 
   /* AREA CHART LIGHT */
-  --color-under-the-line1: #0800ff;
-  --color-under-the-line2: #e976c7;
-  --line-color: #4541de;
+  --color-under-the-line1: #003496;
+  --color-under-the-line2: #003496;
+  --line-color: #e02d52;
 
   /* BAR CHART LIGHT */
-  --bar-chart-color1: #4541de;
-  --bar-chart-color2: #e976c7;
+  --bar-chart-color1: #f65d37;
+  --bar-chart-color2: #003496;
   --bar-chart-tool-tip: #f6f6f6;
   --bar-chart-highlight: var(--primary2-50);
 
   /* FLASH CHART LIGHT (TrendFlashChart)*/
-  --flash-chart-color1: #4541de;
-  --flash-chart-color2: #e976c7;
-  --flash-chart-line-color: #4541de;
+  --flash-chart-color1: #003496;
+  --flash-chart-color2: #003496;
+  --flash-chart-line-color: #e02d52;
   --tool-tip-background: #f6f6f6;
   --admin-btn-icons: var(--grey-500);
   --admin-btn-icons-hover: var(--primary-500);
@@ -315,20 +315,31 @@ html {
   --dropdown-background-hover: #454545;
 
   /* AREA CHART DARK */
-  --color-under-the-line1: #4541de;
-  --color-under-the-line2: #e976c7;
-  --line-color: #4541de;
+  --color-under-the-line1: #f65d37;
+  --color-under-the-line2: #0177da;
+  --line-color: #f65d37;
 
   /* BAR CHART DARK*/
   --bar-chart-color1: #4541de;
   --bar-chart-color2: #e976c7;
   --bar-chart-highlight: var(--primary2-700);
 
+
+  --inference-color-1: #fee000;/* rgba(254, 224, 0, 1) */
+  --inference-color-2: #f65d37;/* rgba(246, 93, 55, 1) */
+  --inference-color-3: #e02d52;/* rgba(224, 45, 82, 1) */
+  --inference-color-4: #762c2f;/* rgba(118, 44, 47, 1) */
+  --inference-color-5: #6a4468;/* rgba(106, 68, 104, 1) */
+  --inference-color-6: #4a45da;/* rgba(74, 69, 218, 1) */
+  --inference-color-7: #003496;/* rgba(0, 52, 150, 1) */
+  --inference-color-8: #0177da;/* rgba(1, 119, 218, 1) */
+  --inference-color-9: #37d0fc;/* rgba(55, 208, 252, 1) */
+
   /* FLASH CHART DARK (TrendFlashChart)*/
-  --flash-chart-color1: #4541de;
-  --flash-chart-color2: #e976c7;
-  --flash-chart-line-color: #4541de;
-  --tool-tip-background: #4541de;
+  --flash-chart-color1: #f65d37;
+  --flash-chart-color2: #0177da;
+  --flash-chart-line-color: #f65d37;
+  --tool-tip-background: #4a45da;
   --admin-btn-icons: #babaab;
   --admin-btn-icons-hover: var(--primary2-300);
   --admin-btn-icons-active: var(--primary2-400);
