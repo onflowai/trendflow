@@ -190,6 +190,7 @@ function Trend({
     updatedAt,
     isLoading,
     trendDesc,
+    trendTechs,
     flashChart,
     isApproved,
     isGridView,
