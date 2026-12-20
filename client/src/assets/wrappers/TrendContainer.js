@@ -11,10 +11,10 @@ const Container = styled.article`
   isolation: isolate;
   background-clip: padding-box;
 
-  /* safari + webKit rounded overflow clipping fix */
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
+  /* Enforce rounded clipping on animated layers */
+  -webkit-clip-path: inset(0 round var(--border-radius));
+  clip-path: inset(0 round var(--border-radius));
+  
 
   /* extra compositor stability for safari */
   -webkit-transform: translateZ(0);
@@ -155,10 +155,17 @@ const Container = styled.article`
     opacity: var(--inference-grain-opacity, 0.18); /*grain strength */
   }
 
-  &.inference-color-mode:hover::after {
-    opacity: var(--inference-color-transparency, 0.18);
+  /* Keep the animation initialized but paused */
+  /* &.inference-color-mode:not(.inference-no-animation)::after {
     animation: inferenceOneWayFlow var(--inference-mode-speed, 5s) linear infinite;
-  }
+    animation-play-state: paused;
+  } */
+
+  /* Resume movement only when hovering */
+ &.inference-color-mode:hover::after {
+  opacity: var(--inference-color-transparency, 0.18);
+  animation: none;
+}
 
   &.inference-color-mode.inference-no-animation:hover::after {
   animation: none; /* HERE static overlay with grain */
@@ -199,6 +206,9 @@ const Container = styled.article`
   &.inference-color-mode:hover::after {
     animation: none;
   }
+}
+&::before {
+  content: none;
 }
 `;
 

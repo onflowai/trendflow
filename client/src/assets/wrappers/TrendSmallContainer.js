@@ -218,7 +218,7 @@ const Container = styled.article`
     margin-left: 0.2rem;
     align-items: center;
     display: flex;
-    gap: 0.1rem;
+    gap: 0.4rem;
     flex: 1 1 auto;// allows the title lane to take remaining space
     min-width: 0;//scrollable overflow
   }
@@ -244,11 +244,36 @@ const Container = styled.article`
     gap: 0.2rem;
   }
   .actions {
-    grid-column: 3; // Place the views in the third column
+    grid-column: 3;
     display: flex;
     align-items: center;
     gap: 1.2rem;
-    flex: 0 0 auto; 
+    flex: 0 0 auto;
+
+    position: relative;
+    z-index: 2;
+    justify-self: end;
+
+    /* Same background as bottom-row */
+    background: var(--small-card-bottom-row);
+
+    /* Gradient extends toward technology SVGs */
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 100%;
+      width: 2rem;
+
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--small-card-bottom-row) 100%
+      );
+
+      pointer-events: none;
+    }
   }
   .bookmark-btn {
       //position: absolute;

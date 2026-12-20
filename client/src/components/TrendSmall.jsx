@@ -10,6 +10,7 @@ import { MdDelete } from 'react-icons/md';
 import { FaSquareCheck, FaSquarePlus } from 'react-icons/fa6';
 import { githubFullUrl } from '../utils/urlHelper';
 import { getFullIconUrl } from '../utils/urlHelper';
+import { normalizeTrendTechs } from '../utils/trendTechs';
 import {
   Loading,
   Tooltip,
@@ -43,6 +44,7 @@ function TrendSmall({
   trendTech,
   onApprove,
   trendDesc,
+  trendTechs,
   isApproved,
   isFeatured,
   isGridView,
@@ -64,7 +66,13 @@ function TrendSmall({
   overlayGrain = 22,
   overlayGrainSize = 120,
 }) {
-  const safeTrendTech = String(trendTech || '');
+  const normalizedTrendTechs = normalizeTrendTechs(
+  Array.isArray(trendTechs) && trendTechs.length > 0
+    ? trendTechs
+    : trendTech || techIconUrl
+      ? [{ value: trendTech || 'Unknown', techIconUrl }]
+      : []
+); //normalized technologies with preserve legacy singletech support
   const [isHovered, setIsHovered] = useState(false);
   const [isSaved, setIsSaved] = useState(savedTrends?.includes(_id));
   const navigate = useNavigate();
@@ -179,23 +187,24 @@ function TrendSmall({
             )}
             <div className="bottom-info">
               <span className="icon-tech">
-                {!techIconUrl ? (
-                  <PiHashLight />
+                {normalizedTrendTechs.length > 0 ? (
+                  normalizedTrendTechs.map((tech, index) => (
+                    <React.Fragment key={`tech-${tech.value}-${index}`}>
+                      {tech.techIconUrl ? (
+                        <IconTechnology
+                          src={getFullIconUrl(tech.techIconUrl)}
+                          fallbackSrc="/assets/fallback-tech.svg"
+                          alt={`${tech.value} Icon`}
+                          size={20}
+                          style={{ marginRight: '2px' }}
+                        />
+                      ) : (
+                        <PiHashLight aria-label={`${tech.value} Icon`} />
+                      )}
+                    </React.Fragment>
+                  ))
                 ) : (
-                <IconTechnology
-                  src={techIconUrl ? getFullIconUrl(techIconUrl) : ''}
-                  fallbackSrc="/assets/fallback-tech.svg"
-                  alt="Technology Icon"
-                  size={20}
-                  style={{ marginRight: '2px' }}
-                />
-                )}
-                {!isGridView && (
-                  <div className="tech-scroll" title={trendTech}>
-                    <h5 className="tech-title">
-                      {safeTrendTech.split(' ').slice(0, 2).join(' ') || 'Unknown'}
-                    </h5>
-                  </div>
+                  <PiHashLight />
                 )}
               </span>
             </div>

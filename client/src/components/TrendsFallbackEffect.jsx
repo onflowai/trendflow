@@ -391,11 +391,11 @@ const Blob = styled.div`
 
   background: ${(p) =>
     p.$isDarkTheme
-      ? `radial-gradient(50% 20% at 20% 30%, rgba(70, 65, 222, 0.093) 0%, rgba(53,47,220,0.00) 62%),
-         radial-gradient(50% 20% at 55% 80%, rgba(90, 47, 199, 0.34) 0%, rgba(255,209,25,0.00) 60%),
-         radial-gradient(50% 20% at 85% 72%, rgba(207,125,71,0.14) 0%, rgba(207,125,71,0.00) 68%),
-         radial-gradient(50% 50% at 40% 10%, rgba(112, 150, 255, 0.256) 0%, rgba(255,209,25,0.00) 64%),
-         radial-gradient(30% 50% at 40% 10%, rgba(40, 68, 125, 0.203) 0%, rgba(255,209,25,0.00) 64%)`
+      ? `radial-gradient(50% 20% at 20% 30%, rgba(254, 224, 0, 0.093) 0%, rgba(53,47,220,0.00) 62%),
+         radial-gradient(50% 20% at 55% 80%, rgba(106, 68, 104, 0.34) 0%, rgba(255,209,25,0.00) 60%),
+         radial-gradient(50% 20% at 85% 72%, rgba(118, 44, 47, 0.14) 0%, rgba(207,125,71,0.00) 68%),
+         radial-gradient(50% 50% at 40% 10%, rgba(1, 119, 218, 0.256) 0%, rgba(255,209,25,0.00) 64%),
+         radial-gradient(30% 50% at 40% 10%, rgba(55, 208, 252, 0.203) 0%, rgba(255,209,25,0.00) 64%)`
       : 'transparent'};
 
   mix-blend-mode: screen;
