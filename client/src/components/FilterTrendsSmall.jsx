@@ -5,7 +5,7 @@ import { FaFilter } from 'react-icons/fa';
 import { IoClose } from 'react-icons/io5';
 import { LuSearch } from 'react-icons/lu';
 import { MdOutlineFilterAltOff } from 'react-icons/md';
-import { AiFillCloseSquare } from 'react-icons/ai';
+import { AiFillCloseCircle } from 'react-icons/ai';
 import Container from '../assets/wrappers/FilterSmallContainer.js';
 /**
  *
@@ -143,7 +143,7 @@ function FilterTrendsSmall({
   return (
     <Container>
       <button className="close-button" onClick={() => setIsClosed(true)}>
-        <AiFillCloseSquare size={22} />
+        <AiFillCloseCircle size={22} />
       </button>
       <div className="selected-filters">
         {topRated && (

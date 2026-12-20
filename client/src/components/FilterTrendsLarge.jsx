@@ -255,7 +255,7 @@ function FilterTrendsLarge({
           <div
             className={`filter-app ${isSticky ? 'sticky' : ''} ${
               isSticky && showSidebar ? 'shrink' : ''
-            }`}
+            } ${isCollapsed ? 'filter-collapsed' : 'filter-expanded'}`}
           >
             <div className="action-buttons">
               <div className="buttons">
