@@ -21,6 +21,10 @@ const Container = styled.div`
     }
   }
 
+  .form-btn {
+    margin-top: 0rem;
+  }
+
   .filter-app {
   padding-top: 3rem;
   display: grid;
@@ -249,11 +253,14 @@ const Container = styled.div`
   .indicator-container-search .indicator{ 
   margin-top: 1rem;
   }
-  .button-row .indicator{ 
-  margin-top: 1rem;
+  .button-row > .indicator {
+    margin-top: 0;
+    margin-right: 8px;
+    flex-shrink: 0;
+    align-self: center;
   }
   .button-row {
-    margin-top: 0.5rem;
+    //margin-top: 1.3rem;
     display: flex; /* use flex-box for layout */
     justify-content: flex-end; /* align items to the right within the row */
     align-items: center; /* center items vertically */
@@ -262,22 +269,31 @@ const Container = styled.div`
     }
   }
 
-/* .button-row {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    gap: 10px;
-    margin-bottom: 1rem; 
-    justify-items: end; 
-    align-items: right; 
+  .filter-app.filter-expanded .button-row {
+    margin-top: 1.5rem;
+  }
 
-    @media (max-width: 1023px) {
-      grid-template-columns: repeat(2, 1fr);
+  .button-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    .save-button,
+    .reset-button {
+      display: flex;
+      align-items: center;
     }
 
-    @media (max-width: 811px) {
-      grid-template-columns: 1fr;
+    .form-btn {
+      margin-top: 0;
+      margin-bottom: 0;
     }
-  } */
+
+    @media (max-width: 1470px) {
+      margin-bottom: 1rem;
+    }
+  }
+
   .reset-button .btn {
   border-top-left-radius: 0; 
   border-bottom-left-radius: 0;
@@ -293,11 +309,23 @@ const Container = styled.div`
     flex-wrap: wrap; /* Prevent wrapping initially */
     justify-content: space-between;
     align-items: center;
+
     .select {
-    padding-right: 0.5rem;
-    padding-left: 0.5rem;
-    display: grid;
-    min-width: 20rem;
+      padding-right: 0.5rem;
+      padding-left: 0.5rem;
+      display: grid;
+      min-width: 20rem;
+    }
+
+    .button-row {
+      //margin-top: 1.3rem;
+      margin-left: auto; /* Push buttons to the far right */
+      margin-bottom: 0; /* Remove the existing responsive bottom offset */
+      padding: 0.75rem 1rem; /* Spacing from the container edges */
+      align-self: center; /* Center vertically */
+      justify-content: flex-end; /* Keep buttons grouped to the right */
+      flex: 0 0 auto; /* Prevent buttons from shrinking */
+      box-sizing: border-box;
     }
 
     @media (min-width: 1470px) { /* Ensure it overrides the .filter-app styles */
